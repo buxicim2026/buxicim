@@ -24,28 +24,34 @@
     "keywords": "关于 品牌故事 理念 历程 时间线 团队 粉丝"
   },
   {
-    "title": "不息软件 · 自研 OBS 插件",
+    "title": "不息软件 · OBS 插件",
     "url": "software.html",
-    "desc": "三款自研 OBS 插件：直播译站、万能播放列表、电视塔，附最新发行版与夸克网盘快速下载。",
+    "desc": "不息软件「OBS 插件」子类：直播译站、万能播放列表、电视塔，附最新发行版与夸克网盘快速下载。",
     "keywords": "不息软件 插件 软件 下载 快速下载 夸克 网盘 开源 OBS 自研 发布版"
   },
   {
     "title": "直播译站 Stream Live Translate · 实时字幕插件",
     "url": "software.html#slt",
-    "desc": "OBS 实时画面翻译、实时显示字幕：内部取音频、流式翻译、VAD 音乐检测，最新版 v0.0.35。",
+    "desc": "OBS 实时画面翻译、实时显示字幕：内部取音频、流式翻译、VAD 音乐检测，最新版 v0.0.36。",
     "keywords": "直播译站 Stream Live Translate 实时字幕 同传 翻译 下载 字幕 不息软件"
   },
   {
     "title": "万能播放列表 HDR Playlist Source",
     "url": "software.html#hdr",
-    "desc": "OBS 的 HDR 播放列表源：多条视频排队连播，P010 / Rec.2100 PQ·HLG 直通不降级，最新版 v0.0.3。",
+    "desc": "OBS 的 HDR 播放列表源：多条视频排队连播，P010 / Rec.2100 PQ·HLG 直通不降级，最新版 v0.0.4。",
     "keywords": "万能播放列表 HDR Playlist Source 播放列表 连播 HDR 10bit P010 网络流 HLS 下载"
   },
   {
     "title": "电视塔 tv-obsbroadcast-scheduler · 电视台式自动播出",
     "url": "software.html#tvbs",
-    "desc": "按节目单到点硬切、播完自动接下一条，含报时器与 NTP 授时，最新版 v0.0.2 正式版。",
+    "desc": "按节目单到点硬切、播完自动接下一条，含报时器与 NTP 授时，最新版 v0.0.4。",
     "keywords": "电视塔 tv-obsbroadcast-scheduler 自动播出 节目单 排期 报时器 授时 电视台 Lua 下载"
+  },
+  {
+    "title": "实用 APP · 不息软件",
+    "url": "apps.html",
+    "desc": "不息软件的实用 APP 子类：更多精彩APP即将上线，敬请期待！",
+    "keywords": "不息软件 实用APP 实用 APP 应用 工具 即将上线"
   },
   {
     "title": "直播译站 详情：能力与教程",
