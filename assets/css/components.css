@@ -299,9 +299,16 @@
 
 .software-subnav .container {
   display: flex;
+  justify-content: center;
   gap: clamp(1rem, 3vw, 2.5rem);
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+@media (max-width: 640px) {
+  .software-subnav .container {
+    justify-content: flex-start;
+  }
 }
 
 .software-subnav .container::-webkit-scrollbar {
