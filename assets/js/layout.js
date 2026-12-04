@@ -38,9 +38,12 @@ async function injectPartials() {
 /** 导航高亮 */
 function markActiveNav() {
   const page = currentPage();
-  document.querySelectorAll('#navLinks a[href]').forEach((a) => {
+  // 直播译站详情页归属「不息 OBS 插件」板块
+  const subnavPage = page === 'plugin.html' ? 'obs-plugins.html' : page;
+  document.querySelectorAll('#navLinks a[href], .software-subnav a[href]').forEach((a) => {
     const href = a.getAttribute('href');
-    if (href === page) {
+    const target = a.closest('.software-subnav') ? subnavPage : page;
+    if (href === target) {
       a.classList.add('is-active');
       a.setAttribute('aria-current', 'page');
     }

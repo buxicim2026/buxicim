@@ -24,34 +24,46 @@
     "keywords": "关于 品牌故事 理念 历程 时间线 团队 粉丝"
   },
   {
-    "title": "不息软件 · OBS 插件",
+    "title": "所有软件 · 不息软件",
     "url": "software.html",
-    "desc": "不息软件「OBS 插件」子类：直播译站、万能播放列表、电视塔，附最新发行版与夸克网盘快速下载。",
-    "keywords": "不息软件 插件 软件 下载 快速下载 夸克 网盘 开源 OBS 自研 发布版"
+    "desc": "不息软件总览：三秒钟 APP（TRICE 实况照片转视频）与不息 OBS 插件（直播译站、万能播放列表、电视塔）。",
+    "keywords": "不息软件 所有软件 软件 三秒钟APP TRICE OBS 插件 开源 自研"
   },
   {
     "title": "直播译站 Stream Live Translate · 实时字幕插件",
-    "url": "software.html#slt",
+    "url": "obs-plugins.html#slt",
     "desc": "OBS 实时画面翻译、实时显示字幕：内部取音频、流式翻译、VAD 音乐检测，最新版 v0.0.36。",
     "keywords": "直播译站 Stream Live Translate 实时字幕 同传 翻译 下载 字幕 不息软件"
   },
   {
     "title": "万能播放列表 HDR Playlist Source",
-    "url": "software.html#hdr",
+    "url": "obs-plugins.html#hdr",
     "desc": "OBS 的 HDR 播放列表源：多条视频排队连播，P010 / Rec.2100 PQ·HLG 直通不降级，最新版 v0.0.4。",
     "keywords": "万能播放列表 HDR Playlist Source 播放列表 连播 HDR 10bit P010 网络流 HLS 下载"
   },
   {
     "title": "电视塔 tv-obsbroadcast-scheduler · 电视台式自动播出",
-    "url": "software.html#tvbs",
+    "url": "obs-plugins.html#tvbs",
     "desc": "按节目单到点硬切、播完自动接下一条，含报时器与 NTP 授时，最新版 v0.0.4。",
     "keywords": "电视塔 tv-obsbroadcast-scheduler 自动播出 节目单 排期 报时器 授时 电视台 Lua 下载"
   },
   {
-    "title": "实用 APP · 不息软件",
-    "url": "apps.html",
-    "desc": "不息软件的实用 APP 子类：更多精彩APP即将上线，敬请期待！",
-    "keywords": "不息软件 实用APP 实用 APP 应用 工具 即将上线"
+    "title": "三秒钟 APP · TRICE 实况照片转视频",
+    "url": "trice.html",
+    "desc": "TRICE 把实况照片一键转成通用视频：先播动态片段，再定格到照片原图。Windows / macOS / Android 已上线。",
+    "keywords": "三秒钟APP TRICE 实况照片转视频 Live Photo 下载 夸克网盘"
+  },
+  {
+    "title": "不息 OBS 插件",
+    "url": "obs-plugins.html",
+    "desc": "直播译站、万能播放列表、电视塔 —— 三款自研 OBS 插件，附最新版本与快速下载。",
+    "keywords": "不息OBS插件 OBS 插件 直播译站 万能播放列表 电视塔"
+  },
+  {
+    "title": "更多软件 · 不息软件",
+    "url": "more-software.html",
+    "desc": "更多不息APP，尽在日后逐一送上。",
+    "keywords": "不息软件 更多软件 更多不息APP 即将上线"
   },
   {
     "title": "直播译站 详情：能力与教程",
