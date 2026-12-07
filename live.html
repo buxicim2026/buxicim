@@ -76,6 +76,56 @@
         </div>
       </section>
 
+      <!-- ============ 不息独家清流信号 ============ -->
+      <section class="section" id="clear-stream">
+        <div class="container">
+          <div class="live-embed-head reveal">
+            <div class="live-room-meta">
+              <span class="live-pulse" aria-hidden="true"></span>
+              <span>不息独家清流信号</span>
+            </div>
+            <span class="tag tag-accent">独立直播源</span>
+          </div>
+
+          <div class="live-embed reveal" data-delay="1" style="position: relative">
+            <!--
+              原始拉流地址：rtmp://pubsec.mudu.tv/watch/xp866g.flv
+              浏览器不支持 RTMP，flv.js 使用对应的 HTTP-FLV 地址播放。
+            -->
+            <video
+              id="clearStreamVideo"
+              muted
+              autoplay
+              controls
+              playsinline
+              style="display: block; width: 100%; height: 100%; object-fit: contain; background: #000"
+            ></video>
+            <div
+              id="clearStreamPlaceholder"
+              style="
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(10, 14, 23, 0.94);
+                text-align: center;
+                padding: 1rem;
+              "
+            >
+              <div>
+                <span class="live-pulse" aria-hidden="true" style="display: block; margin: 0 auto 1rem"></span>
+                <p id="clearStreamStatus" class="text-muted">清流信号准备中，请耐心等待</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted reveal" style="margin-top: 0.9rem">
+            清流信号为独立直播源，有画面时会自动播放；一直显示准备中说明当前没有推流。
+          </p>
+        </div>
+      </section>
+
       <!-- ============ 直播栏目 ============ -->
       <section class="section" id="channels">
         <div class="container">
@@ -171,5 +221,81 @@
 
     <script type="module" src="assets/js/layout.js?v=20261006g"></script>
     <script src="assets/js/motion.js?v=20261006g"></script>
+    <script src="assets/js/flv.min.js?v=20261207a"></script>
+    <script>
+      (function () {
+        var video = document.getElementById('clearStreamVideo');
+        var placeholder = document.getElementById('clearStreamPlaceholder');
+        var statusText = document.getElementById('clearStreamStatus');
+        // rtmp://pubsec.mudu.tv/watch/xp866g.flv 对应 HTTP-FLV 拉流地址
+        var streamUrl = 'http://pubsec.mudu.tv/watch/xp866g.flv';
+        var player = null;
+        var retryTimer = null;
+
+        function show(text) {
+          statusText.textContent = text || '清流信号准备中，请耐心等待';
+          placeholder.style.display = 'flex';
+        }
+
+        function scheduleRetry() {
+          if (retryTimer) return;
+          retryTimer = setTimeout(function () {
+            retryTimer = null;
+            start();
+          }, 15000);
+        }
+
+        function hide() {
+          placeholder.style.display = 'none';
+          if (retryTimer) {
+            clearTimeout(retryTimer);
+            retryTimer = null;
+          }
+        }
+
+        function start() {
+          if (!window.flvjs || !flvjs.isSupported()) {
+            show();
+            return;
+          }
+          if (player) {
+            try {
+              player.destroy();
+            } catch (e) {}
+          }
+          player = flvjs.createPlayer({
+            type: 'flv',
+            url: streamUrl,
+            isLive: true,
+            config: {
+              enableWorker: false,
+              autoCleanupSourceBuffer: true,
+              enableStashBuffer: false
+            }
+          });
+          player.attachMediaElement(video);
+          player.load();
+          var promise = player.play();
+          if (promise && promise.catch) {
+            promise.catch(function () {
+              show();
+              scheduleRetry();
+            });
+          }
+          player.on(flvjs.Events.ERROR, function () {
+            show();
+            scheduleRetry();
+          });
+        }
+
+        video.addEventListener('playing', hide);
+        video.addEventListener('error', function () {
+          show();
+          scheduleRetry();
+        });
+
+        start();
+      })();
+    </script>
   </body>
 </html>
