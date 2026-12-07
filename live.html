@@ -88,10 +88,7 @@
           </div>
 
           <div class="live-embed reveal" data-delay="1" style="position: relative">
-            <!--
-              原始拉流地址：rtmp://pubsec.mudu.tv/watch/xp866g.flv
-              浏览器不支持 RTMP，flv.js 使用对应的 HTTP-FLV 地址播放。
-            -->
+            <!-- HTTPS-FLV 拉流地址：https://livesec.mudu.tv/watch/xp866g.flv -->
             <video
               id="clearStreamVideo"
               muted
@@ -221,14 +218,14 @@
 
     <script type="module" src="assets/js/layout.js?v=20261006g"></script>
     <script src="assets/js/motion.js?v=20261006g"></script>
-    <script src="assets/js/flv.min.js?v=20261207a"></script>
+    <script src="assets/js/mpegts.min.js?v=20261207b"></script>
     <script>
       (function () {
         var video = document.getElementById('clearStreamVideo');
         var placeholder = document.getElementById('clearStreamPlaceholder');
         var statusText = document.getElementById('clearStreamStatus');
-        // rtmp://pubsec.mudu.tv/watch/xp866g.flv 对应 HTTP-FLV 拉流地址
-        var streamUrl = 'http://pubsec.mudu.tv/watch/xp866g.flv';
+        // 木度 HTTPS-FLV 拉流地址
+        var streamUrl = 'https://livesec.mudu.tv/watch/xp866g.flv';
         var player = null;
         var retryTimer = null;
 
@@ -254,7 +251,7 @@
         }
 
         function start() {
-          if (!window.flvjs || !flvjs.isSupported()) {
+          if (!window.mpegts || !mpegts.isSupported()) {
             show();
             return;
           }
@@ -263,7 +260,7 @@
               player.destroy();
             } catch (e) {}
           }
-          player = flvjs.createPlayer({
+          player = mpegts.createPlayer({
             type: 'flv',
             url: streamUrl,
             isLive: true,
@@ -282,7 +279,7 @@
               scheduleRetry();
             });
           }
-          player.on(flvjs.Events.ERROR, function () {
+          player.on(mpegts.Events.ERROR, function () {
             show();
             scheduleRetry();
           });
